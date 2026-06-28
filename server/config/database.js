@@ -1,4 +1,4 @@
-import mysql2 from "mysql2/promise"; // Menggunakan versi promise agar sinkron dengan async/await
+import mysql2 from "mysql2"; // Kembali menggunakan mysql2 standar di baris ini
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -8,25 +8,28 @@ const pool = mysql2.createPool({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    port: process.env.DB_PORT || 3306, //  WAJIB DIGUNAKAN UNTUK RAILWAY
+    port: process.env.DB_PORT || 3306, // Tetap pertahankan port dinamis cloud
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
-    //  WAJIB UNTUK OTENTIKASI DATABASE DI SERVER CLOUD
+    // Tetap gunakan SSL agar lolos otentikasi server Linux cloud
     ssl: {
         rejectUnauthorized: false
     }
 });
 
-// Test koneksi menggunakan async/await karena sudah menggunakan mysql2/promise
-(async () => {
-    try {
-        const connection = await pool.getConnection();
-        console.log(`Database cloud ${process.env.DB_NAME || 'railway'} berhasil terhubung!`);
-        connection.release();
-    } catch (err) {
+// Jalankan fungsi cek koneksi awal
+pool.getConnection((err, connection) => {
+    if (err) {
         console.error("Gagal koneksi database:", err.message);
+    } else {
+        console.log(`Database cloud ${process.env.DB_NAME} berhasil terhubung!`);
+        connection.release();
     }
-})();
+});
 
-export default pool;
+// Ini variabel yang dicari dan di-import oleh controller Anda!
+const promisePool = pool.promise();
+
+export default pool; // Diekspektasikan sebagai 'db' di controller
+export { promisePool }; // Diekspektasikan sebagai '{ promisePool }'
