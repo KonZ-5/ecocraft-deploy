@@ -1,14 +1,4 @@
--- ============================================
--- EcoCraft Marketplace - DUMMY DATA untuk testing
--- Jalankan SETELAH init_complete.sql:
---   mysql -u root -p ecocraft_db < dummy-data.sql
---
--- Semua password dummy = "123456"
--- (hash bcrypt di bawah ini sudah sesuai dengan teks itu)
--- ============================================
 
--- ===== USERS =====
--- 3 pembeli + 4 pengrajin (1 di antaranya BELUM diverifikasi, untuk uji flow admin)
 INSERT INTO users (name, email, password, role, address, eco_points) VALUES
 ('Andi Saputra', 'andi@test.com', '$2a$10$RI5X41.tNxKDQVgM5hMGreQBqnlAoJMR.To9MfDl1o5ffd1nmY8gm', 'pembeli', 'Jl. Mawar No. 10, Jakarta', 0),
 ('Rina Wulandari', 'rina@test.com', '$2a$10$RI5X41.tNxKDQVgM5hMGreQBqnlAoJMR.To9MfDl1o5ffd1nmY8gm', 'pembeli', 'Jl. Anggrek No. 5, Bandung', 0),
